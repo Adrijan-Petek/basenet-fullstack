@@ -1,11 +1,14 @@
 from __future__ import annotations
+
 import time
 import uuid
+
 from fastapi import APIRouter, HTTPException
+
 from app.api.schemas import GenerateRequest
 from app.models.network import Network
-from app.services.generators import erdos_renyi
 from app.services import storage
+from app.services.generators import erdos_renyi
 
 
 router = APIRouter()
@@ -29,7 +32,7 @@ def generate(req: GenerateRequest):
             seed=req.seed,
         )
     except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        raise HTTPException(status_code=400, detail=str(e)) from e
 
 
 @router.get("/networks")
@@ -50,7 +53,7 @@ def get_network(net_id: str):
     try:
         return storage.load_network(net_id)
     except FileNotFoundError:
-        raise HTTPException(status_code=404, detail="Not found")
+        raise HTTPException(status_code=404, detail="Not found") from None
 
 
 @router.delete("/networks/{net_id}")

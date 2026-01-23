@@ -1,6 +1,8 @@
 from __future__ import annotations
+
+from typing import Literal
+
 from pydantic import BaseModel, Field
-from typing import Optional, Literal
 
 
 class GenerateRequest(BaseModel):
@@ -9,7 +11,7 @@ class GenerateRequest(BaseModel):
     p: float = Field(0.15, ge=0.0, le=1.0)
     directed: bool = False
     weighted: bool = False
-    seed: Optional[int] = None
+    seed: int | None = None
 
 
 class SaveRequest(BaseModel):

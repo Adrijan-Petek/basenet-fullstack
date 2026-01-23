@@ -1,17 +1,17 @@
 from __future__ import annotations
+
 from pydantic import BaseModel, Field
-from typing import Optional
 
 
 class Node(BaseModel):
     id: int
-    label: Optional[str] = None
+    label: str | None = None
 
 
 class Edge(BaseModel):
     src: int
     dst: int
-    weight: Optional[float] = None
+    weight: float | None = None
 
 
 class Network(BaseModel):

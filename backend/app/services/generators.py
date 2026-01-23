@@ -1,7 +1,8 @@
 from __future__ import annotations
+
 import random
-from typing import Optional
-from app.models.network import Network, Node, Edge
+
+from app.models.network import Edge, Network, Node
 
 
 def erdos_renyi(
@@ -9,7 +10,7 @@ def erdos_renyi(
     p: float,
     directed: bool = False,
     weighted: bool = False,
-    seed: Optional[int] = None,
+    seed: int | None = None,
     w_min: float = 0.1,
     w_max: float = 1.0,
 ) -> Network:

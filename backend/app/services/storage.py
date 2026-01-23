@@ -5,7 +5,6 @@ from pathlib import Path
 
 from app.models.network import Network
 
-
 DATA_DIR = Path(os.environ.get("BASENET_DATA_DIR", Path(__file__).resolve().parents[2] / "data"))
 
 

@@ -10,7 +10,6 @@ from app.models.network import Network
 from app.services import storage
 from app.services.generators import erdos_renyi
 
-
 router = APIRouter()
 
 
